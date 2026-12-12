@@ -1,1 +1,11 @@
 # MWANYAGETINGEE-CULTUTRE
+
+## Image credits
+
+The local bundle contains 44 photographs and maps in `assets/images/`. This includes the 1968 Kisii Hills family photograph of Naftali Temu by George Silk, from the LIFE Photo Collection (© Time Inc.); it is used with permission confirmed by the site owner. The [source record](https://g.co/arts/ZQWf7GFWC7KPquJ29) lists the photograph as personal, non-commercial use. The Medicine and healing collection groups 100 additional, openly licensed botanical images and the existing Moringa photo in `assets/images/medicinal-plants/`. Each gallery image includes creator, source record, and license details in `plant-images.js` / `image-data.js`. These botanical references do not establish that a plant is used medicinally by Abagusii families.
+
+The Kisii street scene photograph by Kevoyugi and coffee berries photograph by Kihara wa kigo are both used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); source records are linked in `image-data.js`. Page backgrounds are assigned distinct images, with visible gradient overlays and on-page source and license credits. New background sources include a 2024 Kenya rugby sevens photograph by Like tears in rain (CC BY-SA 4.0), a Kenya Music Festival photograph by VickyOmondi (CC0 1.0), and beadwork by Cecilia Nkini (CC BY-SA 4.0). The 1905 archival Kisii portrait is marked public domain; its source record does not identify the sitter as Otenyo Nyamaterere.
+
+The medicine collection attributes traditional-use reports to their sources and includes a clinical-care and oral-history consent notice. The contribution preview stores drafts only in the browser; it has no submission service.
+
+The Library includes catalog links for selected Ekegusii publications and official Kisii County regional background sources. Its cover-style artwork is original site artwork, not a scan or reproduction of a publisher's cover. Confirm bibliographic details and publication availability with the linked catalog or publisher. No verified magazine or report specifically about Ekegusii is currently listed.

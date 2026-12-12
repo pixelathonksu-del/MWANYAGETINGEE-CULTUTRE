@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omogusii — Digital heritage of the Abagusii</title>
+  <meta name="description" content="Omogusii is a digital heritage archive and community space for the Abagusii (Gusii) people of southwestern Kenya.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('omo-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+ </head>
+ <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+   <div class="wrap topbar-inner">
+    <a class="wordmark" href="#/home" aria-label="Omogusii, home">
+     <svg class="mark" viewBox="0 0 34 34" aria-hidden="true">
+      <rect x="1" y="1" width="32" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M5 22 L11 14 L17 22 L23 14 L29 22" fill="none" stroke="#C98A2B" stroke-width="2.2" /><path d="M5 28 L11 20 L17 28 L23 20 L29 28" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6" /><circle cx="17" cy="10" r="2.6" fill="#8C3B22" />
+     </svg>
+     <span>Omogusii<small>Abagusii heritage</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+     <a href="#/history" data-route="history" data-group="Heritage">Heritage</a> <a href="#/language" data-route="language" data-group="Language">Language</a> <a href="#/entry" data-route="entry" data-group="Arts">Arts</a> <a href="#/community" data-route="community" data-group="Community">Community</a> <a href="#/library" data-route="library" data-group="Library">Library</a> <a href="#/life" data-route="life" data-group="Life">Life cycle</a> <a href="#/healing" data-route="healing" data-group="Medicine and healing">Medicine</a>
+    </nav>
+    <div class="tools">
+     <form class="searchform" role="search" id="searchform">
+      <label class="visually" for="q" style="position:absolute;left:-9999px">Search the archive</label>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+       <circle cx="9" cy="9" r="6" /><path d="M14 14l4 4" />
+      </svg>
+      <input id="q" type="search" placeholder="Search the archive" autocomplete="off">
+     </form>
+     <label class="lang"><span style="position:absolute;left:-9999px">Language</span> <select id="langSel" aria-label="Language of the site"> <option value="en">English</option> <option value="sw">Kiswahili</option> <option value="eg">Ekegusii</option> </select> </label> <button class="btn ghost egbtn" id="egBtn" aria-pressed="false" aria-label="Switch the whole site to Ekegusii" style="min-height:44px;padding:8px 14px;font-size:15px;white-space:nowrap">Ekegusii</button> <button class="iconbtn" id="themeBtn" aria-label="Switch to dark reading mode" title="Dark reading mode">
+      <svg id="themeIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+       <path d="M16 12.5A7 7 0 0 1 7.5 4a7 7 0 1 0 8.5 8.5z" />
+      </svg>
+     </button> <a class="btn ghost menubtn-hide" href="#/contribute" style="min-height:44px;padding:8px 14px;font-size:15px" data-i18n="contribute">Contribute</a> <button class="iconbtn menubtn" id="menuBtn" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+       <path d="M3 6h14M3 10h14M3 14h14" />
+      </svg>
+      <span data-i18n="menu">Menu</span>
+     </button>
+    </div>
+   </div>
+  </header>
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+   <div class="menu-head">
+    <a class="wordmark" href="#/home" data-close="1"><span>Omogusii</span></a> <button class="iconbtn" id="menuClose" aria-label="Close menu">
+     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="M5 5l10 10M15 5L5 15" />
+     </svg>
+     <span>Close</span>
+    </button>
+   </div>
+   <div class="menu-body" id="menuBody"></div>
+   <div class="menu-foot">
+    <form role="search" id="mq" style="display:flex;gap:8px;margin-bottom:14px">
+     <label for="mqi" style="position:absolute;left:-9999px">Search the archive</label> <input class="input" id="mqi" type="search" placeholder="Search the archive"> <button class="btn" type="submit">Search</button>
+    </form>
+   </div>
+  </div>
+  <main id="main" tabindex="-1">
+   <section class="view" id="v-home" aria-label="Home"></section>
+   <section class="view" id="v-history" aria-label="Heritage timeline"></section>
+   <section class="view" id="v-entry" aria-label="Entry"></section>
+   <section class="view" id="v-language" aria-label="Language and dictionary"></section>
+   <section class="view" id="v-library" aria-label="Library"></section>
+   <section class="view" id="v-community" aria-label="Community"></section>
+   <section class="view" id="v-life" aria-label="Life cycle"></section>
+   <section class="view" id="v-contribute" aria-label="Contribute"></section>
+   <section class="view" id="v-style" aria-label="Design system for review"></section>
+   <section class="view" id="v-topic" aria-label="Archive topic"></section>
+  </main>
+  <footer class="foot">
+   <div class="wrap grid">
+    <div>
+     <p class="big">Keeping the words, songs and stone of the Abagusii in their own hands.</p>
+    </div>
+    <div>
+     <h2>Explore</h2>
+     <ul>
+      <li><a href="#/history">Heritage and timeline</a></li>
+      <li><a href="#/language">Ekegusii dictionary</a></li>
+      <li><a href="#/entry">Arts and craft</a></li>
+      <li><a href="#/healing">Medicine and healing</a></li>
+      <li><a href="#/library">Library</a></li>
+      <li><a href="#/life">Life cycle</a></li>
+     </ul>
+    </div>
+    <div>
+     <h2>Community</h2>
+     <ul>
+      <li><a href="#/community">Discussions</a></li>
+      <li><a href="#/contribute">Share something</a></li>
+      <li><a href="#/community">Elders' circle</a></li>
+     </ul>
+    </div>
+    <div>
+     <h2>About this archive</h2>
+     <ul>
+      <li><a href="#/style">Design system (for review)</a></li>
+      <li>Content is shared under the terms set by each contributing family.</li>
+     </ul>
+    </div>
+   </div>
+   <div class="wrap fine">
+    <span>© Omogusii. Built with the Abagusii community.</span><span>Draft copy and motifs pending review by Gusii elders and artists.</span>
+   </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="stories.js"></script>
+  <script src="image-data.js"></script>
+  <script src="plant-images.js"></script>
+  <script src="app.js"></script>
+ </body>
+</html>
